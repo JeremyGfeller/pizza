@@ -1,0 +1,51 @@
+[
+  {
+    "id": "margherita",
+    "name": "Margherita Classica",
+    "basePrice": 18,
+    "sizes": ["S", "M", "L", "XL"],
+    "image": "/placeholder.svg?height=300&width=300",
+    "flags": ["veggie"]
+  },
+  {
+    "id": "pepperoni",
+    "name": "Pepperoni Tradizionale",
+    "basePrice": 22,
+    "sizes": ["S", "M", "L", "XL"],
+    "image": "/placeholder.svg?height=300&width=300",
+    "flags": ["spicy"]
+  },
+  {
+    "id": "quattro-stagioni",
+    "name": "Quattro Stagioni",
+    "basePrice": 26,
+    "sizes": ["S", "M", "L", "XL"],
+    "image": "/placeholder.svg?height=300&width=300",
+    "flags": []
+  },
+  {
+    "id": "prosciutto-funghi",
+    "name": "Prosciutto e Funghi",
+    "basePrice": 24,
+    "sizes": ["S", "M", "L", "XL"],
+    "image": "/placeholder.svg?height=300&width=300",
+    "flags": []
+  },
+  {
+    "id": "vegetariana",
+    "name": "Vegetariana Suprema",
+    "basePrice": 23,
+    "sizes": ["S", "M", "L", "XL"],
+    "image": "/placeholder.svg?height=300&width=300",
+    "flags": ["veggie"]
+  },
+  {
+    "id": "diavola",
+    "name": "Diavola Piccante",
+    "basePrice": 25,
+    "sizes": ["S", "M", "L", "XL"],
+    "image": "/placeholder.svg?height=300&width=300",
+    "flags": ["spicy"]
+  }
+]
+

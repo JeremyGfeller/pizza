@@ -1,0 +1,40 @@
+[
+  {
+    "id": "bogo-margherita",
+    "name": "BOGO Margherita",
+    "type": "BOGO",
+    "buy": { "sku": "margherita", "qty": 1 },
+    "get": { "sku": "margherita", "qty": 1, "free": true },
+    "active": true,
+    "featured": true,
+    "priority": 1,
+    "startAt": "2024-01-01",
+    "endAt": "2024-12-31"
+  },
+  {
+    "id": "spicy-week",
+    "name": "Spicy Week -20%",
+    "type": "PERCENT",
+    "percentOff": 20,
+    "includesSkus": ["pepperoni", "diavola"],
+    "active": true,
+    "featured": true,
+    "priority": 2,
+    "startAt": "2024-01-01",
+    "endAt": "2024-12-31"
+  },
+  {
+    "id": "pizza-soda-combo",
+    "name": "Pizza + Soda Combo",
+    "type": "COMBO",
+    "combo": {
+      "skus": ["margherita", "coca-cola"],
+      "comboPrice": 20
+    },
+    "active": true,
+    "featured": true,
+    "priority": 3,
+    "startAt": "2024-01-01",
+    "endAt": "2024-12-31"
+  }
+]

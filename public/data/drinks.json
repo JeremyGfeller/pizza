@@ -1,0 +1,44 @@
+[
+  {
+    "id": "coca-cola",
+    "name": "Coca-Cola",
+    "price": 3,
+    "size": "330ml",
+    "image": "/placeholder.svg?height=200&width=100"
+  },
+  {
+    "id": "aranciata",
+    "name": "Aranciata San Pellegrino",
+    "price": 4,
+    "size": "330ml",
+    "image": "/placeholder.svg?height=200&width=100"
+  },
+  {
+    "id": "limonata",
+    "name": "Limonata San Pellegrino",
+    "price": 4,
+    "size": "330ml",
+    "image": "/placeholder.svg?height=200&width=100"
+  },
+  {
+    "id": "acqua-naturale",
+    "name": "Acqua Naturale",
+    "price": 2,
+    "size": "500ml",
+    "image": "/placeholder.svg?height=200&width=100"
+  },
+  {
+    "id": "acqua-frizzante",
+    "name": "Acqua Frizzante",
+    "price": 2,
+    "size": "500ml",
+    "image": "/placeholder.svg?height=200&width=100"
+  },
+  {
+    "id": "birra-peroni",
+    "name": "Birra Peroni",
+    "price": 5,
+    "size": "330ml",
+    "image": "/placeholder.svg?height=200&width=100"
+  }
+]

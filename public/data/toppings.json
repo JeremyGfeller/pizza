@@ -1,0 +1,128 @@
+[
+  {
+    "id": "mozzarella",
+    "name": "Mozzarella di Bufala",
+    "price": 3,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "pepperoni",
+    "name": "Pepperoni",
+    "price": 4,
+    "flags": ["spicy"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "mushrooms",
+    "name": "Funghi Porcini",
+    "price": 3,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "bell-peppers",
+    "name": "Peperoni Colorati",
+    "price": 2,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "olives",
+    "name": "Olive Nere",
+    "price": 2,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "prosciutto",
+    "name": "Prosciutto di Parma",
+    "price": 5,
+    "flags": [],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "basil",
+    "name": "Basilico Fresco",
+    "price": 1,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "tomatoes",
+    "name": "Pomodorini",
+    "price": 2,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "arugula",
+    "name": "Rucola",
+    "price": 2,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "gorgonzola",
+    "name": "Gorgonzola DOP",
+    "price": 4,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "salami",
+    "name": "Salame Piccante",
+    "price": 4,
+    "flags": ["spicy"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "anchovies",
+    "name": "Acciughe",
+    "price": 3,
+    "flags": [],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "capers",
+    "name": "Capperi",
+    "price": 2,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "red-onions",
+    "name": "Cipolle Rosse",
+    "price": 1,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "artichokes",
+    "name": "Carciofi",
+    "price": 3,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "spicy-oil",
+    "name": "Olio Piccante",
+    "price": 1,
+    "flags": ["spicy", "veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "parmesan",
+    "name": "Parmigiano Reggiano",
+    "price": 3,
+    "flags": ["veggie"],
+    "image": "/placeholder.svg?height=100&width=100"
+  },
+  {
+    "id": "nduja",
+    "name": "Nduja Calabrese",
+    "price": 4,
+    "flags": ["spicy"],
+    "image": "/placeholder.svg?height=100&width=100"
+  }
+]
