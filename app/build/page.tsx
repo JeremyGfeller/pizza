@@ -1,16 +1,16 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { PizzaCanvas } from "@/components/pizza-builder/pizza-canvas"
-import { StepSelector } from "@/components/pizza-builder/step-selector"
-import { ToppingSelector } from "@/components/pizza-builder/topping-selector"
-import { PriceRing } from "@/components/pizza-builder/price-ring"
-import { BuilderSidebar } from "@/components/pizza-builder/builder-sidebar"
-import { useStore } from "@/lib/store"
-import { calculatePizzaPrice } from "@/lib/pizza-utils"
-import { Undo2, Redo2, RotateCcw } from "lucide-react"
+import { useState, useEffect } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { PizzaCanvas } from "@/components/pizza-builder/pizza-canvas";
+import { StepSelector } from "@/components/pizza-builder/step-selector";
+import { ToppingSelector } from "@/components/pizza-builder/topping-selector";
+import { PriceRing } from "@/components/pizza-builder/price-ring";
+import { BuilderSidebar } from "@/components/pizza-builder/builder-sidebar";
+import { useStore } from "@/lib/store";
+import { calculatePizzaPrice } from "@/lib/pizza-utils";
+import { Undo2, Redo2, RotateCcw } from "lucide-react";
 
 const steps = [
   { id: "size", label: "Size", icon: "📏" },
@@ -18,40 +18,46 @@ const steps = [
   { id: "sauce", label: "Sauce", icon: "🍅" },
   { id: "cheese", label: "Cheese", icon: "🧀" },
   { id: "toppings", label: "Toppings", icon: "🍄" },
-]
+];
 
 export default function BuildPage() {
-  const [currentStep, setCurrentStep] = useState("size")
-  const [history, setHistory] = useState<any[]>([])
-  const [historyIndex, setHistoryIndex] = useState(-1)
+  const [currentStep, setCurrentStep] = useState("size");
+  const [history, setHistory] = useState<any[]>([]);
+  const [historyIndex, setHistoryIndex] = useState(-1);
 
-  const { builder, updateBuilder, resetBuilder, addToCart } = useStore()
+  const { builder, updateBuilder, resetBuilder, addToCart } = useStore();
 
   useEffect(() => {
-    const price = calculatePizzaPrice(builder)
-    updateBuilder({ price })
-  }, [builder]) // Updated to use the entire builder object as dependency
+    const price = calculatePizzaPrice(builder);
+    updateBuilder({ price });
+  }, [
+    builder.size,
+    builder.dough,
+    builder.sauce,
+    builder.cheese,
+    builder.toppings,
+  ]); // Updated to use the entire builder object as dependency
 
   const saveToHistory = () => {
-    const newHistory = history.slice(0, historyIndex + 1)
-    newHistory.push({ ...builder })
-    setHistory(newHistory)
-    setHistoryIndex(newHistory.length - 1)
-  }
+    const newHistory = history.slice(0, historyIndex + 1);
+    newHistory.push({ ...builder });
+    setHistory(newHistory);
+    setHistoryIndex(newHistory.length - 1);
+  };
 
   const undo = () => {
     if (historyIndex > 0) {
-      setHistoryIndex(historyIndex - 1)
-      updateBuilder(history[historyIndex - 1])
+      setHistoryIndex(historyIndex - 1);
+      updateBuilder(history[historyIndex - 1]);
     }
-  }
+  };
 
   const redo = () => {
     if (historyIndex < history.length - 1) {
-      setHistoryIndex(historyIndex + 1)
-      updateBuilder(history[historyIndex + 1])
+      setHistoryIndex(historyIndex + 1);
+      updateBuilder(history[historyIndex + 1]);
     }
-  }
+  };
 
   const handleAddToCart = () => {
     const cartItem = {
@@ -61,18 +67,21 @@ export default function BuildPage() {
       qty: 1,
       price: builder.price,
       meta: { ...builder },
-    }
-    addToCart(cartItem)
-    resetBuilder()
-  }
+    };
+    addToCart(cartItem);
+    resetBuilder();
+  };
 
   return (
     <div className="min-h-screen bg-background paper-texture">
       <div className="container mx-auto px-4 py-8">
         <div className="text-center mb-8">
-          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Build Your Perfect Pizza</h1>
+          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
+            Build Your Perfect Pizza
+          </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Craft your ideal pizza with our interactive builder. Choose your size, dough, sauce, and toppings.
+            Craft your ideal pizza with our interactive builder. Choose your
+            size, dough, sauce, and toppings.
           </p>
         </div>
 
@@ -82,7 +91,11 @@ export default function BuildPage() {
             {/* Step Navigation */}
             <Card className="rounded-2xl border-[#E6E2DA] shadow-lg">
               <CardContent className="p-6">
-                <StepSelector steps={steps} currentStep={currentStep} onStepChange={setCurrentStep} />
+                <StepSelector
+                  steps={steps}
+                  currentStep={currentStep}
+                  onStepChange={setCurrentStep}
+                />
               </CardContent>
             </Card>
 
@@ -133,16 +146,20 @@ export default function BuildPage() {
               <CardContent className="p-6">
                 {currentStep === "size" && (
                   <div>
-                    <h3 className="font-serif text-2xl font-bold mb-4">Choose Your Size</h3>
+                    <h3 className="font-serif text-2xl font-bold mb-4">
+                      Choose Your Size
+                    </h3>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       {["S", "M", "L", "XL"].map((size) => (
                         <Button
                           key={size}
-                          variant={builder.size === size ? "default" : "outline"}
+                          variant={
+                            builder.size === size ? "default" : "outline"
+                          }
                           className="h-20 flex flex-col gap-2"
                           onClick={() => {
-                            updateBuilder({ size: size as any })
-                            saveToHistory()
+                            updateBuilder({ size: size as any });
+                            saveToHistory();
                           }}
                         >
                           <span className="text-2xl">{size}</span>
@@ -160,24 +177,42 @@ export default function BuildPage() {
 
                 {currentStep === "dough" && (
                   <div>
-                    <h3 className="font-serif text-2xl font-bold mb-4">Select Your Dough</h3>
+                    <h3 className="font-serif text-2xl font-bold mb-4">
+                      Select Your Dough
+                    </h3>
                     <div className="grid md:grid-cols-3 gap-4">
                       {[
-                        { id: "traditional", name: "Traditional", desc: "Classic Italian recipe" },
-                        { id: "thin", name: "Thin Crust", desc: "Crispy and light" },
-                        { id: "thick", name: "Thick Crust", desc: "Fluffy and filling" },
+                        {
+                          id: "traditional",
+                          name: "Traditional",
+                          desc: "Classic Italian recipe",
+                        },
+                        {
+                          id: "thin",
+                          name: "Thin Crust",
+                          desc: "Crispy and light",
+                        },
+                        {
+                          id: "thick",
+                          name: "Thick Crust",
+                          desc: "Fluffy and filling",
+                        },
                       ].map((dough) => (
                         <Button
                           key={dough.id}
-                          variant={builder.dough === dough.id ? "default" : "outline"}
+                          variant={
+                            builder.dough === dough.id ? "default" : "outline"
+                          }
                           className="h-20 flex flex-col gap-1 text-left"
                           onClick={() => {
-                            updateBuilder({ dough: dough.id })
-                            saveToHistory()
+                            updateBuilder({ dough: dough.id });
+                            saveToHistory();
                           }}
                         >
                           <span className="font-semibold">{dough.name}</span>
-                          <span className="text-xs text-muted-foreground">{dough.desc}</span>
+                          <span className="text-xs text-muted-foreground">
+                            {dough.desc}
+                          </span>
                         </Button>
                       ))}
                     </div>
@@ -186,24 +221,42 @@ export default function BuildPage() {
 
                 {currentStep === "sauce" && (
                   <div>
-                    <h3 className="font-serif text-2xl font-bold mb-4">Choose Your Sauce</h3>
+                    <h3 className="font-serif text-2xl font-bold mb-4">
+                      Choose Your Sauce
+                    </h3>
                     <div className="grid md:grid-cols-3 gap-4">
                       {[
-                        { id: "tomato", name: "Tomato", desc: "San Marzano tomatoes" },
-                        { id: "white", name: "White Sauce", desc: "Creamy garlic base" },
-                        { id: "pesto", name: "Pesto", desc: "Fresh basil pesto" },
+                        {
+                          id: "tomato",
+                          name: "Tomato",
+                          desc: "San Marzano tomatoes",
+                        },
+                        {
+                          id: "white",
+                          name: "White Sauce",
+                          desc: "Creamy garlic base",
+                        },
+                        {
+                          id: "pesto",
+                          name: "Pesto",
+                          desc: "Fresh basil pesto",
+                        },
                       ].map((sauce) => (
                         <Button
                           key={sauce.id}
-                          variant={builder.sauce === sauce.id ? "default" : "outline"}
+                          variant={
+                            builder.sauce === sauce.id ? "default" : "outline"
+                          }
                           className="h-20 flex flex-col gap-1 text-left"
                           onClick={() => {
-                            updateBuilder({ sauce: sauce.id })
-                            saveToHistory()
+                            updateBuilder({ sauce: sauce.id });
+                            saveToHistory();
                           }}
                         >
                           <span className="font-semibold">{sauce.name}</span>
-                          <span className="text-xs text-muted-foreground">{sauce.desc}</span>
+                          <span className="text-xs text-muted-foreground">
+                            {sauce.desc}
+                          </span>
                         </Button>
                       ))}
                     </div>
@@ -212,31 +265,51 @@ export default function BuildPage() {
 
                 {currentStep === "cheese" && (
                   <div>
-                    <h3 className="font-serif text-2xl font-bold mb-4">Select Your Cheese</h3>
+                    <h3 className="font-serif text-2xl font-bold mb-4">
+                      Select Your Cheese
+                    </h3>
                     <div className="grid md:grid-cols-3 gap-4">
                       {[
-                        { id: "mozzarella", name: "Mozzarella", desc: "Classic Italian cheese" },
-                        { id: "buffalo", name: "Buffalo Mozzarella", desc: "Premium creamy texture" },
-                        { id: "mixed", name: "Mixed Cheese", desc: "Mozzarella & Parmesan" },
+                        {
+                          id: "mozzarella",
+                          name: "Mozzarella",
+                          desc: "Classic Italian cheese",
+                        },
+                        {
+                          id: "buffalo",
+                          name: "Buffalo Mozzarella",
+                          desc: "Premium creamy texture",
+                        },
+                        {
+                          id: "mixed",
+                          name: "Mixed Cheese",
+                          desc: "Mozzarella & Parmesan",
+                        },
                       ].map((cheese) => (
                         <Button
                           key={cheese.id}
-                          variant={builder.cheese === cheese.id ? "default" : "outline"}
+                          variant={
+                            builder.cheese === cheese.id ? "default" : "outline"
+                          }
                           className="h-20 flex flex-col gap-1 text-left"
                           onClick={() => {
-                            updateBuilder({ cheese: cheese.id })
-                            saveToHistory()
+                            updateBuilder({ cheese: cheese.id });
+                            saveToHistory();
                           }}
                         >
                           <span className="font-semibold">{cheese.name}</span>
-                          <span className="text-xs text-muted-foreground">{cheese.desc}</span>
+                          <span className="text-xs text-muted-foreground">
+                            {cheese.desc}
+                          </span>
                         </Button>
                       ))}
                     </div>
                   </div>
                 )}
 
-                {currentStep === "toppings" && <ToppingSelector onToppingChange={saveToHistory} />}
+                {currentStep === "toppings" && (
+                  <ToppingSelector onToppingChange={saveToHistory} />
+                )}
               </CardContent>
             </Card>
           </div>
@@ -248,5 +321,5 @@ export default function BuildPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }
